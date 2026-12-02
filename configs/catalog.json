@@ -1,0 +1,42 @@
+{
+  "fields": {
+    "crew": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "platform": {
+      "kind": "bool"
+    },
+    "radius_km": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "remaining_kg": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "remaining_l": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "stairs": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "travel_min": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "truck": {
+      "kind": "text"
+    }
+  },
+  "market": "depot",
+  "title": "居民大件上门收运"
+}

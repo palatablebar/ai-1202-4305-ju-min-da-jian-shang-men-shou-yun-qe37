@@ -1,0 +1,367 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {},
+      "event": "service-change",
+      "kind": "block",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "家具 收运",
+      "term": "拉旧家具"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "家具 收运 复核",
+      "term": "拉旧家具"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具收运采用短轴升降车，北桥小区窄巷内可停车，两位搬运员随车。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 2,
+          "platform": true,
+          "radius_km": 8.0,
+          "remaining_kg": 105.0,
+          "remaining_l": 470,
+          "stairs": 4,
+          "travel_min": 18,
+          "truck": "short-lift"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "带升降平台小车复核",
+        "market": "depot",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "家具",
+          "收运",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "WINDOW_PROMISABLE"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具收运采用短轴升降车，北桥小区窄巷内可停车，两位搬运员随车。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 2,
+          "platform": true,
+          "radius_km": 8.0,
+          "remaining_kg": 105.0,
+          "remaining_l": 470,
+          "stairs": 4,
+          "travel_min": 18,
+          "truck": "short-lift"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "带升降平台小车",
+        "market": "depot",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具路边临时交付，车辆无法搬运整件衣柜。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 1,
+          "platform": false,
+          "radius_km": 4.5,
+          "remaining_kg": 45.0,
+          "remaining_l": 300,
+          "stairs": 0,
+          "travel_min": 12,
+          "truck": "kerb-bike"
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "路边交付三轮",
+        "market": "depot",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具收运采用短轴升降车，北桥小区窄巷内可停车，两位搬运员随车。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 2,
+          "platform": true,
+          "radius_km": 8.0,
+          "remaining_kg": 105.0,
+          "remaining_l": 470,
+          "stairs": 4,
+          "travel_min": 18,
+          "truck": "short-lift"
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "带升降平台小车待生效",
+        "market": "depot",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具路边临时交付，车辆无法搬运整件衣柜。",
+        "closes": 1796176740,
+        "fields": {
+          "crew": 1,
+          "platform": false,
+          "radius_km": 4.5,
+          "remaining_kg": 45.0,
+          "remaining_l": 300,
+          "stairs": 0,
+          "travel_min": 12,
+          "truck": "kerb-bike"
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "路边交付三轮旧档",
+        "market": "depot",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "家具收运采用短轴升降车，北桥小区窄巷内可停车，两位搬运员随车。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 2,
+          "platform": true,
+          "radius_km": 8.0,
+          "remaining_kg": 105.0,
+          "remaining_l": 470,
+          "stairs": 4,
+          "travel_min": 18,
+          "truck": "short-lift"
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "depot",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 1,
+          "platform": false,
+          "radius_km": 4.5,
+          "remaining_kg": 45.0,
+          "remaining_l": 300,
+          "stairs": 0,
+          "travel_min": 12,
+          "truck": "kerb-bike"
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "depot",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具收运采用短轴升降车，北桥小区窄巷内可停车，两位搬运员随车。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 2,
+          "platform": true,
+          "radius_km": 8.0,
+          "remaining_kg": 105.0,
+          "remaining_l": 470,
+          "stairs": 4,
+          "travel_min": 18,
+          "truck": "short-lift"
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "depot",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具收运采用短轴升降车，北桥小区窄巷内可停车，两位搬运员随车。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 2,
+          "platform": true,
+          "radius_km": 8.0,
+          "remaining_kg": 105.0,
+          "remaining_l": 470,
+          "stairs": 4,
+          "travel_min": 18,
+          "truck": "short-lift"
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "带升降平台小车",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具收运采用短轴升降车，北桥小区窄巷内可停车，两位搬运员随车。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 2,
+          "platform": true,
+          "radius_km": 8.0,
+          "remaining_kg": 105.0,
+          "remaining_l": 470,
+          "stairs": 4,
+          "travel_min": 18,
+          "truck": "short-lift"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "带升降平台小车",
+        "market": "depot",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "家具收运采用短轴升降车，北桥小区窄巷内可停车，两位搬运员随车。",
+        "closes": 1796205600,
+        "fields": {
+          "crew": 2,
+          "platform": true,
+          "radius_km": 8.0,
+          "remaining_kg": 105.0,
+          "remaining_l": 470,
+          "stairs": 4,
+          "travel_min": 18,
+          "truck": "short-lift"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "depot",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "家具",
+          "收运"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "distance_km": 3.5,
+      "floor": 3,
+      "has_lift": false,
+      "kerb_ok": false,
+      "volume_l": 360,
+      "weight_kg": 75.0
+    },
+    "limit": 6,
+    "query": "约 拉旧家具",
+    "request": "replay-normal"
+  }
+}

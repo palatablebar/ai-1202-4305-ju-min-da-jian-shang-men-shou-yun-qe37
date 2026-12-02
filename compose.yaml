@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-18204}:8000"
+    environment:
+      DESK_DB: /var/lib/desk/catalog.sqlite3
+      SERVICE_OPERATOR_TOKEN: ${SERVICE_OPERATOR_TOKEN:-}
+      SERVICE_REVIEWER_TOKEN: ${SERVICE_REVIEWER_TOKEN:-}
+      SERVICE_READER_TOKEN: ${SERVICE_READER_TOKEN:-}
+    volumes:
+      - desk_state:/var/lib/desk
+    init: true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz',timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+volumes:
+  desk_state:

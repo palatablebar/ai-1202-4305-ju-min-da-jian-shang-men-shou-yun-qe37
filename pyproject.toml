@@ -1,0 +1,10 @@
+[project]
+name = "bulkyround"
+version = "0.1.0"
+description = "居民大件上门收运"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
