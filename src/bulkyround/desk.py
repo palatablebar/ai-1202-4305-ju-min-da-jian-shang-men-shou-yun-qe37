@@ -24,6 +24,7 @@ class QuerySession:
             raise Problem('CONVERSATION_REQUIRES_IDENTITY',status=401)
         transcript = results.previous(self.conn,self.owner,origin)
         earlier, token = results.guard(self.conn,self.owner,request.request,raw)
+        results.rollback_retry_guard(self.conn,earlier,self.release)
         snapshot = signals.snapshot(self.conn,self.release,request.at)
         parsed = language.prepare(request,self.release,transcript)
         candidates = finder.retrieve(parsed,self.release,request,snapshot)

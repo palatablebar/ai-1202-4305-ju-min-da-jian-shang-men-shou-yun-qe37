@@ -23,6 +23,32 @@ def guard(connection, owner, request, message):
     return receipt,digest
 
 
+def rollback_retry_guard(connection, receipt, edition):
+    """A retry of an already issued request after a schedule rollback must be
+    told the edition changed; the issued receipt stays untouched."""
+    if receipt is None or receipt['edition'] == edition.number:
+        return
+    lineage = connection.execute('''SELECT e.source AS source, e.parent AS parent,
+                                            e.sequence AS sequence
+                                     FROM serving_head h
+                                     JOIN serving_editions e ON e.sequence = h.active
+                                     WHERE h.singleton = 1''').fetchone()
+    if lineage is None or not str(lineage['source']).startswith('restore:'):
+        return
+    restored_from = str(lineage['source']).split(':', 1)[1]
+    try:
+        restored_from = int(restored_from)
+    except ValueError:
+        pass
+    raise Problem('EDITION_ADVANCED', 'request', 409, details={
+        'reason': 'SCHEDULE_VERSION_CHANGED',
+        'receipt_edition': receipt['edition'],
+        'edition': edition.number,
+        'rollback_from': lineage['parent'],
+        'restored_from': restored_from,
+    }, message='EDITION_ADVANCED: request (SCHEDULE_VERSION_CHANGED)')
+
+
 def issue(connection, original, owner, stamp, frame, terms, retrieval, policy):
     view = render(frame,terms,retrieval,policy)
     result = view.summary()

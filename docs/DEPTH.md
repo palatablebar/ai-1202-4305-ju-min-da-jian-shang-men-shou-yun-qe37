@@ -28,5 +28,6 @@
 | TRAP-50 | 两条召回路径分数级差过大 | 采用秩融合，缩放后排序一致 | `src/bulkyround/service_radius/postings.py` | `tests/test_recall.py::TestRecall::test_rank_fusion_is_invariant_under_channel_scaling` |
 | TRAP-53 | 同批次其余请求有不同长度 | 按请求独立构造和裁决候选 | `src/bulkyround/pickup_offer/service.py` | `tests/test_receipt.py::TestReceipt::test_mixed_batch_matches_single_request` |
 | TRAP-54 | 词典更新时旧检索条目被复用 | 联动更新各阶段版本与输入指纹 | `src/bulkyround/collection_days/service.py` | `tests/test_receipt.py::TestReceipt::test_revision_invalidates_every_stage_and_returns_from_new_process` |
+| TRAP-55 | 班表回滚后新版在途预约随修订错配丢失、原请求重试覆盖回执、封车/撤回班次回流 | 回滚头上预约按稳定来源键跨修订续占车次时段；同键重试返回 `EDITION_ADVANCED`（`SCHEDULE_VERSION_CHANGED`）且不写回执；封车与撤回在召回和时窗排序双侧排除 | `src/bulkyround/street_closures/fold.py`、`src/bulkyround/pickup_offer/service.py`、`src/bulkyround/desk.py`、`src/bulkyround/lift_constraints/constraints_rules.py` | `tests/test_rollback_promise.py` |
 
-变动的完整示例在 `sample_data/truck-feed.json`。依次执行登记、发布、正常查询、线上事件、退化查询、增量发布及回滚，由 `demo` 在独立台账重放。
+变动的完整示例在 `sample_data/truck-feed.json`。依次执行登记、发布、正常查询、线上事件、退化查询、增量发布及回滚，由 `demo` 在独立台账重放。回滚承诺的端到端场景（旧班表提前收车、新版预约跨回滚占用、原查询重试版本提示、封车/撤回排除）见 `tests/test_rollback_promise.py`。

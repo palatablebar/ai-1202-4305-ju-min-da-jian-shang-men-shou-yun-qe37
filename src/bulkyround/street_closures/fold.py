@@ -4,6 +4,14 @@ from .contracts import LiveView, Signal
 from ..primitives import decode
 
 
+def active_source(connection):
+    """Source label of the active edition ('<batch>' or 'restore:<target>')."""
+    row = connection.execute('''SELECT e.source AS source
+        FROM serving_head h JOIN serving_editions e ON e.sequence = h.active
+        WHERE h.singleton = 1''').fetchone()
+    return row['source'] if row is not None else None
+
+
 def retain(signal, kind, item, event_at, as_of):
     if kind == 'reservation':
         request = item['request']
@@ -31,6 +39,11 @@ def fold(connection, catalog, at, enforce_at):
     found = connection.execute('''SELECT * FROM service_events WHERE
         CASE WHEN event_type IN ('block','resume','access') THEN observed_at <= ? ELSE observed_at <= ? END
         ORDER BY observed_at ASC,sequence ASC''',(enforce_at,at))
+    # A rollback restores an older snapshot whose row revisions predate the
+    # wrongly published edition. Appointments already issued under that new
+    # edition are still in flight and keep occupying the same stable trip key,
+    # so reservation claims survive the revision mismatch on a restore head.
+    rolled_back = str(active_source(connection) or '').startswith('restore:')
     for operation in found:
         sequence = operation['sequence']
         head = max(head,sequence)
@@ -40,8 +53,10 @@ def fold(connection, catalog, at, enforce_at):
             continue
         category = operation['event_type']
         permanent = category in ('block','resume','access')
-        if not permanent and entity['revision'] != operation['revision']:
-            continue
+        revision_bound = entity['revision'] == operation['revision']
+        if not permanent and not revision_bound:
+            if not (category == 'reservation' and rolled_back):
+                continue
         if identifier not in by_target:
             by_target[identifier] = Signal()
         state = by_target[identifier]

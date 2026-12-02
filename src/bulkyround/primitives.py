@@ -7,16 +7,20 @@ from time import time
 
 
 class Problem(ValueError):
-    def __init__(self, code, field=None, status=400):
+    def __init__(self, code, field=None, status=400, details=None, message=None):
         self.code = code
         self.field = field
         self.status = status
-        super().__init__(code if field is None else f'{code}: {field}')
+        self.details = details or {}
+        super().__init__(message if message is not None
+                         else (code if field is None else f'{code}: {field}'))
 
     def response(self):
         result = {'error': self.code}
         if self.field is not None:
             result['field'] = self.field
+        if self.details:
+            result['details'] = self.details
         return result
 
 

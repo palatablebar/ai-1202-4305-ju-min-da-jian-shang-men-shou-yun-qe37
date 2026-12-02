@@ -26,16 +26,24 @@ def evaluate(hits, needs, frame, states, intent):
         arrival = frame.at + truck['travel_min'] * 60
         done = arrival + handling_min * 60
         state = states.get(row['key'])
+        occupied = []
         if state is not None:
+            # Sealed/withdrawn trips never reach this stage (visibility is
+            # enforced in recall); retained claims from every surviving edition
+            # still serialize the trip's time slots so no slot is promised twice.
             for order in sorted(state.reservations, key=lambda row: row['opens']):
                 if arrival < order['closes'] and done > order['opens']:
+                    occupied.append({'request': order['request'],
+                                     'opens': order['opens'], 'closes': order['closes']})
                     arrival = order['closes']
                     done = arrival + handling_min * 60
         if done > row['closes']:
-            outcomes.append(refuse(hit, 'LOADING_EXCEEDS_PICKUP_WINDOW', finishes_at=done))
+            outcomes.append(refuse(hit, 'LOADING_EXCEEDS_PICKUP_WINDOW', finishes_at=done,
+                                   occupied_slots=occupied))
         else:
             outcomes.append(allow(hit, 'WINDOW_PROMISABLE', -float(done-frame.at), arrival=arrival, finish=done,
-                                  crew=truck['crew'], handing_minutes=handling_min, truck=truck['truck']))
+                                  crew=truck['crew'], handing_minutes=handling_min, truck=truck['truck'],
+                                  occupied_slots=occupied))
     outcomes.sort(key=lambda order: (not order.eligible, -order.value, -order.hit.score, order.hit.row['key']))
     return outcomes
 
